@@ -1,0 +1,14 @@
+node_modules/
+client/dist/
+dist/
+*.tsbuildinfo
+db/plaza.db
+db/plaza.db-shm
+db/plaza.db-wal
+uploads/*
+!uploads/.gitkeep
+.env
+*.log
+.DS_Store
+.idea/
+.vscode/

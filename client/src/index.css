@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Design tokens (light minimal default) ===== */
+:root {
+  --bg: 247 248 250;
+  --surface: 255 255 255;
+  --surface2: 241 243 246;
+  --line: 228 231 236;
+  --ink: 15 17 21;
+  --sub: 91 100 112;
+  --mut: 150 156 168;
+  --acc: 79 70 229;
+  --acc2: 124 58 237;
+  --ok: 22 163 74;
+  --warn: 217 119 6;
+  --bad: 229 72 77;
+}
+.dark {
+  --bg: 11 13 18;
+  --surface: 22 27 34;
+  --surface2: 28 35 46;
+  --line: 38 45 56;
+  --ink: 232 236 245;
+  --sub: 154 166 189;
+  --mut: 107 116 128;
+  --acc: 124 130 255;
+  --acc2: 167 139 250;
+  --ok: 63 185 80;
+  --warn: 227 179 65;
+  --bad: 248 81 73;
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Heebo', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #0a0c10;
+  color: rgb(var(--ink));
+  overscroll-behavior: none;
+}
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* מסגרת מובייל על דסקטופ — חוויה כמו אפליקציה */
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  background: rgb(var(--bg));
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 540px) and (min-height: 760px) {
+  body { display: flex; align-items: center; justify-content: center; }
+  .app-frame {
+    height: min(900px, 96vh);
+    border-radius: 32px;
+    box-shadow: 0 0 0 10px #0c0f15, 0 0 0 11px #1a212c, 0 40px 90px rgba(0,0,0,.5);
+  }
+}
+
+.glass {
+  background: rgb(var(--surface) / 0.72);
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+}
