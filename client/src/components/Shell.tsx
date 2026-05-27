@@ -65,13 +65,13 @@ const NAV = [
 ] as const
 
 export function BottomNav() {
-  const { tab, setTab, setRoom, showToast } = useStore()
+  const { tab, setTab, setRoom, setCreating } = useStore()
   return (
     <nav className="glass border-t border-line/60 flex items-center justify-around h-16 pb-[env(safe-area-inset-bottom)] z-30">
       {NAV.map((n) => {
         if (n.id === 'create')
           return (
-            <button key={n.id} onClick={() => showToast('➕ יצירת פוסט — בקרוב')}
+            <button key={n.id} onClick={() => setCreating(true)}
               className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-acc to-acc2 text-white grid place-items-center shadow-glow -mt-1 active:scale-95 transition">
               <Icon name="plus" size={24} />
             </button>

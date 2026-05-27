@@ -23,6 +23,8 @@ export interface Post {
   comments: number
   views: number
   mins: number
+  mine?: boolean
+  link?: string
 }
 
 const vid = (n: string) => `https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/${n}.mp4`

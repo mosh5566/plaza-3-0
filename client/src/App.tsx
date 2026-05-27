@@ -4,9 +4,10 @@ import { Header, StatsBar, BottomNav, Toast } from './components/Shell'
 import Feed from './components/Feed'
 import { Search, Rooms, Profile } from './components/Screens'
 import { FilterSheet, ActiveChips } from './components/Filters'
+import Create from './components/Create'
 
 export default function App() {
-  const { tab, room } = useStore()
+  const { tab, room, creating } = useStore()
   const inChat = tab === 'rooms' && room
   return (
     <div className="app-frame">
@@ -27,6 +28,7 @@ export default function App() {
       {!inChat && <BottomNav />}
       <Toast />
       <FilterSheet />
+      <AnimatePresence>{creating && <Create />}</AnimatePresence>
     </div>
   )
 }

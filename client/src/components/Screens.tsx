@@ -2,7 +2,26 @@ import { useState, useRef, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { useStore } from '../lib/store'
 import { ROOMS, ROOM_MSGS } from '../lib/seed'
+import { translate } from '../lib/translate'
 import Icon from './Icon'
+
+function MsgBubble({ m, trAll }: { m: any; trAll: boolean }) {
+  const [tr, setTr] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
+  useEffect(() => { if (trAll && !tr) doTr() }, [trAll])
+  const doTr = async () => {
+    if (tr) { setTr(null); return }
+    setBusy(true); const t = await translate(m.t); setBusy(false); setTr(t || m.tl || '—')
+  }
+  return (
+    <div className={`flex flex-col max-w-[82%] ${m.mine ? 'items-start' : 'items-end ml-auto'}`}>
+      <span className="text-[11px] text-sub font-bold px-1 mb-0.5">{m.w}</span>
+      <div className={`px-3.5 py-2.5 rounded-2xl text-sm ${m.mine ? 'bg-acc text-white rounded-tl-md' : 'bg-surface border border-line text-ink rounded-tr-md'}`}>{m.t}</div>
+      {!m.mine && <button onClick={doTr} className="text-[11px] text-acc font-bold px-1 mt-0.5">{busy ? '⏳' : tr ? 'הסתר' : '🌐 תרגם'}</button>}
+      {tr && <div className="text-[12px] text-acc px-1 mt-0.5">🌐 {tr}</div>}
+    </div>
+  )
+}
 
 const av = (n: number) => `https://i.pravatar.cc/150?img=${n}`
 const img = (s: string) => `https://picsum.photos/seed/${s}/300/300`
@@ -90,15 +109,7 @@ function RoomChat() {
         <button onClick={() => setTrAll((v) => !v)} className={`text-xs font-bold px-3 py-2 rounded-lg ${trAll ? 'bg-acc text-white' : 'bg-surface2 text-ink'}`}>🌐 תרגם הכל</button>
       </div>
       <div className="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3">
-        {msgs.map((m, i) => (
-          <div key={i} className={`flex flex-col max-w-[82%] ${m.mine ? 'items-start' : 'items-end ml-auto'}`}>
-            <span className="text-[11px] text-sub font-bold px-1 mb-0.5">{m.w}</span>
-            <div className={`px-3.5 py-2.5 rounded-2xl text-sm ${m.mine ? 'bg-acc text-white rounded-tl-md' : 'bg-surface border border-line text-ink rounded-tr-md'}`}>{m.t}</div>
-            {(m as any).tl && (trAll
-              ? <div className="text-[12px] text-acc px-1 mt-1">🌐 {(m as any).tl}</div>
-              : <button onClick={() => showToast('🌐 ' + (m as any).tl)} className="text-[11px] text-acc font-bold px-1 mt-0.5">🌐 תרגם</button>)}
-          </div>
-        ))}
+        {msgs.map((m, i) => <MsgBubble key={i} m={m} trAll={trAll} />)}
         <div ref={endRef} />
       </div>
       <div className="flex items-center gap-2 p-3 border-t border-line bg-surface pb-[max(0.75rem,env(safe-area-inset-bottom))]">
