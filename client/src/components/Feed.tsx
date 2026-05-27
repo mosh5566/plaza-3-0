@@ -178,15 +178,27 @@ function PostCard({ p }: { p: Post }) {
 }
 
 export default function Feed() {
+  const passes = useStore((s) => s.passes)
+  const filters = useStore((s) => s.filters)
+  const hidden = useStore((s) => s.hidden)
+  // filters/hidden ב-deps כדי לרענן בעת שינוי
+  void filters; void hidden
+  const list = POSTS.filter(passes)
   return (
     <div className="flex flex-col gap-3 py-3 pb-4">
-      {POSTS.map((p) => (
+      {list.length === 0 && (
+        <div className="text-center text-mut py-16 px-8">
+          <div className="text-5xl opacity-40">🌫️</div>
+          <p className="mt-3 text-sm">אין פוסטים שתואמים לסינון.<br />נסה לשנות את הסינון או "כלול הכל".</p>
+        </div>
+      )}
+      {list.map((p) => (
         <motion.div key={p.id} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={{ type: 'spring', stiffness: 120, damping: 18 }}>
           {p.type === 'video' ? <VideoCard p={p} /> : <PostCard p={p} />}
         </motion.div>
       ))}
-      <div className="text-center text-mut text-sm py-8">הגעת לסוף הכיכר 🌍<br /><span className="text-xs">תוכן חדש נעלם ומופיע כל הזמן</span></div>
+      {list.length > 0 && <div className="text-center text-mut text-sm py-8">הגעת לסוף הכיכר 🌍<br /><span className="text-xs">תוכן חדש נעלם ומופיע כל הזמן</span></div>}
     </div>
   )
 }
